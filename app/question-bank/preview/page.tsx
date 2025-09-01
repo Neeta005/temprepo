@@ -1,4 +1,4 @@
-import { QuestionPreview } from "@/components/question-bank/question-preview"
+import { QuestionPreview } from "@/components/question-papers/question-preview"
 
 export default function QuestionPreviewPage() {
   return <QuestionPreview />

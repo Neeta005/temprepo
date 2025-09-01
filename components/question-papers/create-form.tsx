@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { ChevronDown, Plus, Pencil } from "lucide-react"
+import { ChevronDown, Plus } from "lucide-react"
 import { QUESTION_PAPER_ROUTES } from "@/data/question-papers-pages"
 
 export default function CreateForm() {
@@ -91,115 +91,38 @@ export default function CreateForm() {
           </div>
 
           {/* Example Row */}
-      {/* Example Row */}
-<div className="px-4 py-4 grid grid-cols-12 gap-2 items-center text-slate-300 border-t border-slate-700 bg-slate-800/90">
-  <div className="col-span-3 font-semibold text-white">Fundamentals of Programming</div>
-  <div className="col-span-3">
-    <ul className="list-disc marker:text-slate-400 pl-4 space-y-1 text-sm">
-      <li>Basic Syntax</li>
-      <li>Loops & Control</li>
-    </ul>
-  </div>
-  <div className="col-span-2">
-    <span className="inline-flex items-center rounded-md bg-green-700/30 text-green-400 px-2 py-1 text-xs font-medium">
-      Easy
-    </span>
-  </div>
-  <div className="col-span-1 text-center text-white">25%</div>
-  <div className="col-span-1 text-center text-white">25%</div>
-  <div className="col-span-2 flex items-center gap-2">
-    {/* Manual pill */}
-    <span className="inline-flex items-center gap-1.5 bg-slate-700/50 px-2 py-1.5 rounded-full text-slate-200 text-sm">
-      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
-        <img src="/icons/Knob.png" alt="Manual Icon" className="h-3 w-3 object-contain" />
-      </span>
-      Manual
-    </span>
+          <div className="px-4 py-4 grid grid-cols-12 gap-2 items-center text-slate-300 border-t border-slate-700 bg-slate-800/90">
+            <div className="col-span-3 font-semibold text-white">Fundamentals of Programming</div>
+            <div className="col-span-3">
+              <ul className="list-disc marker:text-slate-400 pl-4 space-y-1 text-sm">
+                <li>Basic Syntax</li>
+                <li>Loops & Control</li>
+              </ul>
+            </div>
+            <div className="col-span-2">
+              <span className="inline-flex items-center rounded-md bg-green-700/30 text-green-400 px-2 py-1 text-xs font-medium">
+                Easy
+              </span>
+            </div>
+            <div className="col-span-1 text-center text-white">25%</div>
+            <div className="col-span-1 text-center text-white">25%</div>
+            <div className="col-span-2 flex items-center gap-2">
+              {/* Manual pill */}
+              <span className="inline-flex items-center gap-1.5 bg-slate-700/50 px-2 py-1.5 rounded-full text-slate-200 text-sm">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
+                  <img src="/icons/Knob.png" alt="Manual Icon" className="h-3 w-3 object-contain" />
+                </span>
+                Manual
+              </span>
 
-    {/* Edit button */}
-    <button className="flex items-center justify-center w-[34px] h-[34px] rounded-md p-[1px] bg-gradient-to-r from-[#F05921] to-[#CE2D52]">
-      <div className="flex items-center justify-center w-full h-full rounded-md bg-black">
-        <img
-          src="/icons/edit-2.png"
-          alt="Edit"
-          className="w-4 h-4 object-contain"
-        />
-      </div>
-    </button>
-  </div>
-</div>
-
-{/* Builder Row */}
-<div className="px-4 py-4 grid grid-cols-12 gap-2 items-center border-t border-slate-700 bg-slate-800/90">
-  {/* Search */}
-  <div className="col-span-3">
-    <input
-      placeholder="Search Subject"
-      className="w-full px-3 py-2 bg-transparent border border-slate-500 rounded-3xl text-white placeholder-slate-400 focus:outline-none focus:border-white text-sm"
-    />
-  </div>
-
-  {/* Select Topic */}
-  <div className="col-span-3">
-    <div className="relative">
-      <select className="appearance-none w-full px-3 py-2 pr-8 bg-transparent border border-slate-500 rounded-lg text-white focus:outline-none focus:border-white text-sm">
-        <option className="bg-slate-900 text-white">Select Topic(s)</option>
-        <option className="bg-slate-900 text-white">Basic Syntax</option>
-        <option className="bg-slate-900 text-white">Loops & Control</option>
-      </select>
-      <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
-    </div>
-  </div>
-
-  {/* Level */}
-  <div className="col-span-2">
-    <div className="relative">
-      <select className="appearance-none w-full px-3 py-2 pr-8 bg-transparent border border-slate-500 rounded-lg text-white focus:outline-none focus:border-white text-sm">
-        <option className="bg-slate-900 text-white">Level</option>
-        <option className="bg-slate-900 text-white">Easy</option>
-        <option className="bg-slate-900 text-white">Medium</option>
-        <option className="bg-slate-900 text-white">Hard</option>
-      </select>
-      <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
-    </div>
-  </div>
-
-  {/* % */}
-  <div className="col-span-1">
-    <input
-      placeholder="%"
-      className="w-full px-2 py-2 bg-transparent border border-slate-500 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-white text-center text-sm"
-    />
-  </div>
-
-  {/* Marks % */}
-  <div className="col-span-1">
-    <input
-      placeholder="Marks %"
-      className="w-full px-1 py-2 bg-transparent border border-slate-500 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-white text-center text-xs"
-    />
-  </div>
-
-  {/* Method column with Manual pill and Save button */}
-  <div className="col-span-2 flex items-center gap-2">
-    <span className="inline-flex items-center gap-1.5 bg-slate-700/50 px-2 py-1.5 rounded-full text-slate-200 text-sm">
-      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
-        <img src="/icons/Knob.png" alt="Manual Icon" className="h-3 w-3 object-contain" />
-      </span>
-      Manual
-    </span>
-    <button className="flex items-center justify-center w-[34px] h-[34px] rounded-md border border-pink-500">
-      <div className="flex items-center justify-center w-full h-full rounded-md bg-black">
-        <img
-          src="/icons/Save.png"
-          alt="Save"
-          className="w-4 h-4 object-contain"
-        />
-      </div>
-    </button>
-  </div>
-</div>
-
+              {/* Edit button */}
+              <button className="flex items-center justify-center w-[34px] h-[34px] rounded-md p-[1px] bg-gradient-to-r from-[#F05921] to-[#CE2D52]">
+                <div className="flex items-center justify-center w-full h-full rounded-md bg-black">
+                  <img src="/icons/edit-2.png" alt="Edit" className="w-4 h-4 object-contain" />
+                </div>
+              </button>
+            </div>
+          </div>
 
           {/* Builder Row */}
           <div className="px-4 py-4 grid grid-cols-12 gap-2 items-center border-t border-slate-700 bg-slate-800/90">
@@ -262,11 +185,74 @@ export default function CreateForm() {
               </span>
               <button className="flex items-center justify-center w-[34px] h-[34px] rounded-md border border-pink-500">
                 <div className="flex items-center justify-center w-full h-full rounded-md bg-black">
-                  <img
-                    src="\icons\Save.png"
-                    alt="Save"
-                    className="w-4 h-4 object-contain"
-                  />
+                  <img src="/icons/Save.png" alt="Save" className="w-4 h-4 object-contain" />
+                </div>
+              </button>
+            </div>
+          </div>
+
+          {/* Builder Row */}
+          <div className="px-4 py-4 grid grid-cols-12 gap-2 items-center border-t border-slate-700 bg-slate-800/90">
+            {/* Search */}
+            <div className="col-span-3">
+              <input
+                placeholder="Search Subject"
+                className="w-full px-3 py-2 bg-transparent border border-slate-500 rounded-3xl text-white placeholder-slate-400 focus:outline-none focus:border-white text-sm"
+              />
+            </div>
+
+            {/* Select Topic */}
+            <div className="col-span-3">
+              <div className="relative">
+                <select className="appearance-none w-full px-3 py-2 pr-8 bg-transparent border border-slate-500 rounded-lg text-white focus:outline-none focus:border-white text-sm">
+                  <option className="bg-slate-900 text-white">Select Topic(s)</option>
+                  <option className="bg-slate-900 text-white">Basic Syntax</option>
+                  <option className="bg-slate-900 text-white">Loops & Control</option>
+                </select>
+                <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
+              </div>
+            </div>
+
+            {/* Level */}
+            <div className="col-span-2">
+              <div className="relative">
+                <select className="appearance-none w-full px-3 py-2 pr-8 bg-transparent border border-slate-500 rounded-lg text-white focus:outline-none focus:border-white text-sm">
+                  <option className="bg-slate-900 text-white">Level</option>
+                  <option className="bg-slate-900 text-white">Easy</option>
+                  <option className="bg-slate-900 text-white">Medium</option>
+                  <option className="bg-slate-900 text-white">Hard</option>
+                </select>
+                <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
+              </div>
+            </div>
+
+            {/* % */}
+            <div className="col-span-1">
+              <input
+                placeholder="%"
+                className="w-full px-2 py-2 bg-transparent border border-slate-500 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-white text-center text-sm"
+              />
+            </div>
+
+            {/* Marks % */}
+            <div className="col-span-1">
+              <input
+                placeholder="Marks %"
+                className="w-full px-1 py-2 bg-transparent border border-slate-500 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-white text-center text-xs"
+              />
+            </div>
+
+            {/* Method column with Manual pill and Save button */}
+            <div className="col-span-2 flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 bg-slate-700/50 px-2 py-1.5 rounded-full text-slate-200 text-sm">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
+                  <img src="/icons/Knob.png" alt="Manual Icon" className="h-3 w-3 object-contain" />
+                </span>
+                Manual
+              </span>
+              <button className="flex items-center justify-center w-[34px] h-[34px] rounded-md border border-pink-500">
+                <div className="flex items-center justify-center w-full h-full rounded-md bg-black">
+                  <img src="\icons\Save.png" alt="Save" className="w-4 h-4 object-contain" />
                 </div>
               </button>
             </div>
@@ -276,7 +262,7 @@ export default function CreateForm() {
           <div className="px-4 pb-4 border-t border-slate-700 pt-4 bg-slate-800/90">
             <div className="flex justify-end">
               <button className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-orange-primary to-red-primary px-3 py-2 text-white min-w-[40px] min-h-[40px]">
-                <Plus size={20} className="stroke-2" /> 
+                <Plus size={20} className="stroke-2" />
               </button>
             </div>
           </div>
@@ -291,7 +277,7 @@ export default function CreateForm() {
             Cancel
           </button>
           <button
-            onClick={() => router.push(QUESTION_PAPER_ROUTES.table)}
+            onClick={() => router.push(QUESTION_PAPER_ROUTES.details)}
             className="px-5 py-2 rounded-lg bg-gradient-to-r from-orange-primary to-red-primary text-white"
           >
             Next →

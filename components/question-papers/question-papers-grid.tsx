@@ -21,7 +21,10 @@ export function QuestionPapersGrid() {
 
   const handleTogglePublish = (id: string, published: boolean) => {}
 
-  const handleViewQuestions = (id: string) => {}
+  const handleViewQuestions = (id: string) => {
+    // Optionally include id in querystring for future use
+    router.push(`${QUESTION_PAPER_ROUTES.preview}?id=${encodeURIComponent(id)}`)
+  }
 
   const handleCreateQuestionPaper = () => {
     router.push(QUESTION_PAPER_ROUTES.create)
