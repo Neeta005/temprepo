@@ -3,25 +3,28 @@
 import { useState } from "react"
 import { QuestionPaperCard } from "./question-paper-card"
 import { Search, Plus, ChevronDown } from "lucide-react"
-import { questionPapers } from "@/data/question-papers"  // <-- import your data
+import { questionPapers } from "@/data/question-papers" // <-- import your data
+import { useRouter } from "next/navigation"
+// centralize routes
+import { QUESTION_PAPER_ROUTES } from "@/data/question-papers-pages"
 
 export function QuestionPapersGrid() {
   const [searchTerm, setSearchTerm] = useState("")
   const [sortBy, setSortBy] = useState("Latest")
+  const router = useRouter()
 
-  const handleEdit = (id: string) => {
-  }
+  const handleEdit = (id: string) => {}
 
   const handleDelete = (id: string) => {
+    router.push(`${QUESTION_PAPER_ROUTES.delete}?id=${id}`)
   }
 
-  const handleTogglePublish = (id: string, published: boolean) => {
-  }
+  const handleTogglePublish = (id: string, published: boolean) => {}
 
-  const handleViewQuestions = (id: string) => {
-  }
+  const handleViewQuestions = (id: string) => {}
 
   const handleCreateQuestionPaper = () => {
+    router.push(QUESTION_PAPER_ROUTES.create)
   }
 
   return (
@@ -29,8 +32,12 @@ export function QuestionPapersGrid() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ">
         <h1 className="text-2xl font-bold text-white">Question Papers</h1>
         <div className="flex items-center gap-4">
-          <button className=" text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors">
-            <img src="\icons\image 1.png" alt="Custom Icon" width={20} height={20} />
+          <button
+            type="button"
+            onClick={() => router.push(QUESTION_PAPER_ROUTES.table)}
+            className=" text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors"
+          >
+            <img src="/icons/image 1.png" alt="Open table view" width={20} height={20} />
           </button>
 
           <button

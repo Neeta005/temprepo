@@ -11,8 +11,64 @@ import { FormField } from "@/components/ui/form-field"
 import { SearchInput } from "@/components/ui/search-input"
 import { TabButton } from "@/components/ui/tab-button"
 import { GradientButton } from "@/components/ui/gradient-button"
-import { type Section, type UploadedFile, targetAudienceOptions, initialSections } from "@/data/syllabus"
 
+// ----------------------
+// Types & Initial Data
+// ----------------------
+export interface Lesson {
+  id: string
+  title: string
+}
+
+export interface Section {
+  id: string
+  title: string
+  lessons: Lesson[]
+  isExpanded: boolean
+}
+
+export interface UploadedFile {
+  id: string
+  name: string
+  url: string
+}
+
+export interface TargetAudienceOption {
+  value: string
+  label: string
+}
+
+export const targetAudienceOptions: TargetAudienceOption[] = [
+  { value: "designers", label: "Designers" },
+  { value: "developers", label: "Developers" },
+  { value: "devops", label: "DevOps Engineers" },
+  { value: "ui-ux", label: "UI/UX Designers" },
+]
+
+export const initialSections: Section[] = [
+  {
+    id: "section-1",
+    title: "Introduction",
+    isExpanded: true,
+    lessons: [
+      { id: "lesson-1", title: "Getting Started" },
+      { id: "lesson-2", title: "Basics" },
+    ],
+  },
+  {
+    id: "section-2",
+    title: "Advanced Topics",
+    isExpanded: false,
+    lessons: [
+      { id: "lesson-3", title: "Deep Dive" },
+      { id: "lesson-4", title: "Best Practices" },
+    ],
+  },
+]
+
+// ----------------------
+// Main Component
+// ----------------------
 export function AddSyllabus() {
   const [activeTab, setActiveTab] = useState<"manual" | "upload">("manual")
   const [subject, setSubject] = useState("")

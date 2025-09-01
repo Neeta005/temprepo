@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { ChevronLeft } from "lucide-react"
 import { activeExams, upcomingExams, completedExams } from "@/data/activeexam"
+import { ExamCard } from "@/components/ui/exam-card"
 
 export function ActiveExamsPage() {
   const [activeTab, setActiveTab] = useState("Active")
@@ -24,18 +25,17 @@ export function ActiveExamsPage() {
   }
 
   const getStatusBadge = (status: string) => {
-  switch (status) {
-    case "Active":
-      return "bg-white text-green-600"     // white bg + green text
-    case "Upcoming":
-      return "bg-sky-100 text-blue-900"    // light sky bg + dark blue text
-    case "Completed":
-      return "bg-gray-300 text-gray-600"   // ✅ light gray bg + medium gray text
-    default:
-      return "bg-white text-gray-800"
+    switch (status) {
+      case "Active":
+        return "bg-white text-green-600"
+      case "Upcoming":
+        return "bg-sky-100 text-blue-900"
+      case "Completed":
+        return "bg-gray-300 text-gray-600"
+      default:
+        return "bg-white text-gray-800"
+    }
   }
-}
-
 
   return (
     <div className="mx-auto sm:px-2 lg:px-2">
@@ -68,29 +68,17 @@ export function ActiveExamsPage() {
         </div>
 
         <div className="space-y-4">
-          {getCurrentExams().map((exam, index) => (
-            <div
-              key={index}
-              className="bg-card rounded-lg p-6 border border-gray-700 flex items-center justify-between"
-            >
-              {/* Exam Info */}
-              <div className="flex-1">
-                <h3 className="text-white font-semibold text-lg mb-2">{exam.title}</h3>
-                <div className="flex items-center gap-2 text-gray-400 text-sm">
-                  <span>{exam.date}</span>
-                  <span>•</span>
-                  <span>{exam.time}</span>
-                </div>
-              </div>
-
-              {/* Status and Info with Vertical Line */}
-              <div className="flex flex-col items-end space-y-2 border-l border-gray-600 pl-4">
-                <span className={`px-4 py-1 rounded-md text-sm font-medium ${getStatusBadge(exam.status)}`}>
-                  {exam.status}
-                </span>
-                <div className="text-gray-400 text-sm">{exam.info}</div>
-              </div>
-            </div>
+          {getCurrentExams().map((exam) => (
+            <ExamCard
+              key={exam.id}
+              id={exam.id}
+              title={exam.title}
+              date={exam.date}
+              time={exam.time}
+              status={exam.status}
+              badgeClass={getStatusBadge(exam.status)}
+              info={exam.info}
+            />
           ))}
         </div>
       </div>

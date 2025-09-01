@@ -23,7 +23,7 @@ export function QuestionPreview({ onBack }: QuestionPreviewProps) {
       <div className="fixed left-0 top-0 w-64 h-full bg-secondary border-r border-dark-border p-4">
         <div className="space-y-2">
           <div className="flex items-center gap-3 p-3 bg-orange-primary rounded-lg">
-            <div className="w-6 h-6 bg-white rounded flex items-center justify-center">
+            <div className="size-6 bg-white rounded flex items-center justify-center">
               <span className="text-orange-primary text-sm font-bold">📊</span>
             </div>
             <span className="text-white font-medium">Dashboard</span>

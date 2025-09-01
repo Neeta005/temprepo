@@ -1,16 +1,18 @@
-"use client"
-
 import { QuestionSection } from "@/components/question-bank/question-section"
-import { useRouter, useParams } from "next/navigation"
 
-export default function QuestionSectionPage() {
-  const router = useRouter()
-  const params = useParams()
-  const topicName = decodeURIComponent(params.topic as string)
-
-  const handleBack = () => {
-    router.push("/question-bank")
+interface QuestionSectionPageProps {
+  params: {
+    topic: string
   }
+}
 
-  return <QuestionSection topicName={topicName} onBack={handleBack} />
+export default function QuestionSectionPage({ params }: QuestionSectionPageProps) {
+  const topicName = params.topic
+
+  return (
+    <QuestionSection 
+      topicName={topicName} 
+      backHref="/question-bank" 
+    />
+  )
 }

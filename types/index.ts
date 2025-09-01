@@ -70,6 +70,10 @@ export interface Performer {
   avatar?: string
 }
 
+export interface TopPerformer extends Performer {
+  rank: number
+}
+
 export interface Violator {
   id: string
   name: string

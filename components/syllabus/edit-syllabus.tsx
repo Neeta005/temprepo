@@ -5,69 +5,35 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
 import { Plus, Minus, ChevronDown, ChevronRight, Search } from "lucide-react"
-import { gradientButtonStyle } from "@/data/syllabus"
-
-interface EditableLesson {
-  id: string
-  title: string
-}
-
-interface EditableSection {
-  id: string
-  title: string
-  isExpanded: boolean
-  lessons: EditableLesson[]
-}
+import {
+  EditableSection,
+  EditableLesson,
+  targetAudienceOptions,
+  syllabusDetailData,
+  gradientButtonStyle,
+} from "@/data/syllabus"
 
 interface EditSyllabusProps {
   syllabusId: string
 }
 
 export function EditSyllabus({ syllabusId = "1" }: EditSyllabusProps) {
-  const [subject, setSubject] = useState("Design")
-  const [targetAudience, setTargetAudience] = useState("Designers")
-  const [sections, setSections] = useState<EditableSection[]>([
-    {
-      id: "1",
-      title: "UX Design",
-      isExpanded: true,
-      lessons: [
-        { id: "1-1", title: "Introduction to Ux" },
-        { id: "1-2", title: "Basic Info" },
-      ],
-    },
-    {
-      id: "2",
-      title: "UX Design",
-      isExpanded: true,
-      lessons: [
-        { id: "2-1", title: "Introduction to Ux" },
-        { id: "2-2", title: "Basic Info" },
-      ],
-    },
-    {
-      id: "3",
-      title: "UX Design",
-      isExpanded: true,
-      lessons: [
-        { id: "3-1", title: "Introduction to Ux" },
-        { id: "3-2", title: "Basic Info" },
-      ],
-    },
-    {
-      id: "4",
-      title: "UI Design",
-      isExpanded: false,
-      lessons: [],
-    },
-  ])
+  const syllabusDetail = syllabusDetailData[syllabusId]
 
-  const [previewSections, setPreviewSections] = useState<{ [key: string]: boolean }>({
-    "1": true,
-    "2": true,
-    "3": true,
-    "4": true,
-  })
+  const [subject, setSubject] = useState(syllabusDetail?.subject || "")
+  const [targetAudience, setTargetAudience] = useState(syllabusDetail?.targetAudience || "")
+  const [sections, setSections] = useState<EditableSection[]>(
+    syllabusDetail?.sections.map((sec) => ({
+      id: sec.id,
+      title: sec.title,
+      isExpanded: true,
+      lessons: sec.lessons.map((lesson) => ({ id: lesson.id, title: lesson.title })),
+    })) || [],
+  )
+
+  const [previewSections, setPreviewSections] = useState<{ [key: string]: boolean }>(
+    Object.fromEntries(sections.map((s) => [s.id, true])),
+  )
 
   const togglePreviewSection = (sectionId: string) => {
     setPreviewSections((prev) => ({
@@ -146,7 +112,7 @@ export function EditSyllabus({ syllabusId = "1" }: EditSyllabusProps) {
       <div className="bg-card text-white p-8 rounded-lg">
         <h1 className="text-2xl font-semibold">Edit Syllabus</h1>
 
-        {/* Subject and Target Audience Row */}
+        {/* Subject and Target Audience */}
         <div className="flex justify-between items-end gap-8 mb-8 mt-2">
           <div className="w-80">
             <label className="block text-sm font-medium mb-2 text-gray-300">Subject</label>
@@ -163,28 +129,29 @@ export function EditSyllabus({ syllabusId = "1" }: EditSyllabusProps) {
 
           <div className="w-80">
             <label className="block text-sm font-medium mb-3 text-gray-300">Target Audience</label>
-            <Select>
+            <Select value={targetAudience} onValueChange={setTargetAudience}>
               <SelectTrigger>
                 <SelectValue placeholder="Search target audience..." />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="designers">Designers</SelectItem>
-                <SelectItem value="developers">Developers</SelectItem>
-                <SelectItem value="devops">DevOps Engineers</SelectItem>
+                {targetAudienceOptions.map((aud) => (
+                  <SelectItem key={aud.value} value={aud.label}>
+                    {aud.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
         </div>
 
-        {/* Horizontal Line */}
+        {/* Divider */}
         <div className="border-t border-gray-600 mb-8"></div>
 
-        {/* Main Content Area with Vertical Divider */}
+        {/* Main Content */}
         <div className="relative flex gap-8">
-          {/* Vertical Line */}
           <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gray-600 transform -translate-x-1/2"></div>
 
-          {/* Left Side - Course Content */}
+          {/* Course Content Editor */}
           <div className="flex-1 pr-8">
             <h3 className="text-lg font-semibold mb-6">Course content</h3>
 
@@ -200,14 +167,14 @@ export function EditSyllabus({ syllabusId = "1" }: EditSyllabusProps) {
                       value={section.title}
                       onChange={(e) => updateSectionTitle(section.id, e.target.value)}
                       className="flex-1 bg-slate-700 border-slate-600 text-white rounded-full h-11"
-                      placeholder="UX Design"
+                      placeholder="Section Title"
                     />
-                   <Button
-  onClick={addSection}
-  className={`${gradientButtonStyle} text-white rounded-full size-10 p-0 flex items-center justify-center shadow-md`}
->
-  <Plus className="size-4 text-white" />
-</Button>
+                    <Button
+                      onClick={addSection}
+                      className={`${gradientButtonStyle} text-white rounded-full size-10 p-0 flex items-center justify-center shadow-md`}
+                    >
+                      <Plus className="size-4 text-white" />
+                    </Button>
 
                     <Button className="bg-white hover:bg-gray-500 text-white rounded-full w-10 h-10 p-0 flex items-center justify-center">
                       <Minus className="size-4 text-black" />
@@ -223,14 +190,14 @@ export function EditSyllabus({ syllabusId = "1" }: EditSyllabusProps) {
                             value={lesson.title}
                             onChange={(e) => updateLessonTitle(section.id, lesson.id, e.target.value)}
                             className="flex-1 bg-slate-700 border-slate-600 text-white rounded-full h-11"
-                            placeholder="Introduction to Ux"
+                            placeholder="Lesson Title"
                           />
-                        <Button
-  onClick={() => addLesson(section.id)}
-  className={`${gradientButtonStyle} text-white rounded-full size-10 p-0 flex items-center justify-center shadow-md`}
->
-  <Plus className="size-4 text-white" />
-</Button>
+                          <Button
+                            onClick={() => addLesson(section.id)}
+                            className={`${gradientButtonStyle} text-white rounded-full size-10 p-0 flex items-center justify-center shadow-md`}
+                          >
+                            <Plus className="size-4 text-white" />
+                          </Button>
 
                           {section.lessons.length > 1 && (
                             <Button
@@ -248,7 +215,7 @@ export function EditSyllabus({ syllabusId = "1" }: EditSyllabusProps) {
             </div>
           </div>
 
-          {/* Right Side - Preview */}
+          {/* Preview */}
           <div className="flex-1 pl-8">
             <h3 className="text-lg font-semibold mb-6">Preview</h3>
 
@@ -258,22 +225,16 @@ export function EditSyllabus({ syllabusId = "1" }: EditSyllabusProps) {
                 const isPreviewExpanded = previewSections[section.id] !== false
                 return (
                   <div key={section.id} className="rounded-lg overflow-hidden border border-slate-600">
-                    {/* Header row */}
                     <button
                       onClick={() => togglePreviewSection(section.id)}
                       className="flex items-center justify-between w-full px-4 py-3 text-left text-white font-medium bg-slate-700 hover:bg-slate-600"
                     >
                       <div className="flex items-center gap-2">
-                        {isPreviewExpanded ? (
-                          <ChevronDown className="w-4 h-4" />
-                        ) : (
-                          <ChevronRight className="w-4 h-4" />
-                        )}
+                        {isPreviewExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                         {section.title}
                       </div>
                     </button>
 
-                    {/* Dropdown options (lessons) */}
                     {isPreviewExpanded && (
                       <div className="px-4 pt-2 pb-3 space-y-2 bg-slate-800">
                         {section.lessons.map(
@@ -296,18 +257,15 @@ export function EditSyllabus({ syllabusId = "1" }: EditSyllabusProps) {
           </div>
         </div>
 
-        {/* Bottom Actions */}
+        {/* Bottom Buttons */}
         <div className="flex justify-end gap-4 mt-12 pt-6">
-        <Button className="bg-transparent border border-gray-400 text-gray-300 hover:bg-gray-700 hover:text-white px-8 py-2 rounded-lg">
-  Cancel
-</Button>
+          <Button className="bg-transparent border border-gray-400 text-gray-300 hover:bg-gray-700 hover:text-white px-8 py-2 rounded-lg">
+            Cancel
+          </Button>
 
-        <Button
-  className={`${gradientButtonStyle} text-white px-8 py-2 rounded-lg`}
->
-  Update Syllabus
-</Button>
-
+          <Button className={`${gradientButtonStyle} text-white px-8 py-2 rounded-lg`}>
+            Update Syllabus
+          </Button>
         </div>
       </div>
     </div>

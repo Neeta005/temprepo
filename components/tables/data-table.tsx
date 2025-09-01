@@ -46,11 +46,14 @@ export function DataTable<T>({
 
   return (
     <div className={`overflow-x-auto rounded-lg ${className}`}>
-      <table className="w-full">
+<table className="w-full border-collapse">
         <thead>
           <tr className={`border-b border-border ${headerClassName}`}>
             {columns.map((column, index) => (
-              <th key={index} className={`text-left py-3 px-4 font-medium ${column.headerClassName || ""}`}>
+              <th
+                key={index}
+                className={`px-4 py-3 text-left text-sm font-medium text-white align-middle ${column.headerClassName || ""}`}
+              >
                 {column.header}
               </th>
             ))}
@@ -66,7 +69,10 @@ export function DataTable<T>({
               onClick={() => onRowClick?.(row)}
             >
               {columns.map((column, colIndex) => (
-                <td key={colIndex} className={`py-3 px-4 ${column.className || ""}`}>
+                <td
+                  key={colIndex}
+                  className={`px-4 py-3 text-sm text-slate-300 align-middle ${column.className || ""}`}
+                >
                   {column.render
                     ? column.render(
                         typeof column.key === "string" && column.key.includes(".")

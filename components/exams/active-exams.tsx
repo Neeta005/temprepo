@@ -10,8 +10,8 @@ export function ActiveExams() {
 
       {/* Exam List */}
       <div className="flex flex-col gap-2 sm:gap-3 flex-1 overflow-hidden">
-        {activeExams?.map((exam, idx) => (
-          <ExamCard key={exam.id} exam={exam} />
+        {activeExams?.map((exam) => (
+          <ExamCard key={exam.id} {...exam} />
         ))}
       </div>
     </BaseCard>
