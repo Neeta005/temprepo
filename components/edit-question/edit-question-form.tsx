@@ -66,7 +66,7 @@ export default function EditQuestionForm({ questionId }: EditQuestionFormProps) 
             onClick={handleBack}
             className="flex items-center gap-2 px-3 md:px-4 py-2 border border-dark-border text-gray-text rounded-lg hover:bg-gray-700 transition-colors text-sm md:text-base"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="size-4" />
             Back
           </button>
         </div>
@@ -112,7 +112,7 @@ export default function EditQuestionForm({ questionId }: EditQuestionFormProps) 
                 onClick={handleAddOption}
                 className="flex items-center space-x-2 px-4 py-2 border border-dark-border rounded-lg text-gray-text hover:bg-secondary transition-colors text-sm"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="size-4" />
                 <span>Add Option</span>
               </button>
             </div>
@@ -128,7 +128,7 @@ export default function EditQuestionForm({ questionId }: EditQuestionFormProps) 
                 onClick={handleSave}
                 className="px-6 py-2 bg-gradient-to-r from-orange-primary to-pink-primary text-white rounded-lg hover:from-orange-hover hover:to-pink-primary transition-colors flex items-center justify-center space-x-2 text-sm md:text-base"
               >
-                <Save className="w-4 h-4" />
+                <Save className="size-4" />
                 <span>Save</span>
               </button>
             </div>

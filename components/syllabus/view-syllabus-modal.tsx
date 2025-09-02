@@ -52,7 +52,7 @@ export function ViewSyllabusModal({ isOpen, onClose, syllabusId }: ViewSyllabusM
   <img
     src="\icons\viewsyllabus.png"
     alt="Collapse Icon"
-    className="w-4 h-4"
+    className="size-4"
   />
   Collapse All
 </Button>
@@ -73,9 +73,9 @@ export function ViewSyllabusModal({ isOpen, onClose, syllabusId }: ViewSyllabusM
                   >
                     <div className="flex items-center gap-3">
                       {isExpanded ? (
-                        <ChevronDown className="w-5 h-5 text-gray-300" />
+                        <ChevronDown className="size-5 text-gray-300" />
                       ) : (
-                        <ChevronRight className="w-5 h-5 text-gray-300" />
+                        <ChevronRight className="size-5 text-gray-300" />
                       )}
                       <span className="text-white font-medium">{section.title}</span>
                     </div>

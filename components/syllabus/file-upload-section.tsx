@@ -64,7 +64,7 @@ export function FileUploadSection({ uploadedFiles, onFilesChange }: FileUploadSe
 
       <div className="border-2 border-dashed border-orange-600 rounded-lg p-8 text-center">
         <div className="flex flex-col items-center justify-center gap-4">
-          <Upload className="w-12 h-12 text-muted-foreground" />
+          <Upload className="size-12 text-muted-foreground" />
           <p className="text-foreground font-medium">
             Drop your file or click below to upload
           </p>

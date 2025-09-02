@@ -117,7 +117,6 @@ export function QuestionPreview({ onBack, showShell = true }: QuestionPreviewPro
 
   return (
     <div className={showShell ? "min-h-screen bg-card" : ""}>
-      {/* Sidebar */}
   
 
       {/* Main Content */}
@@ -125,39 +124,37 @@ export function QuestionPreview({ onBack, showShell = true }: QuestionPreviewPro
         {/* Header - Always visible */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-4">
-            {onBack && (
-              <button
-                onClick={onBack}
-                className="flex items-center gap-2 text-white hover:text-orange-500 transition-colors"
-              >
-                <ArrowLeft size={20} />
-              </button>
-            )}
+           
             <h1 className="text-white text-2xl font-bold">Question Paper Preview</h1>
           </div>
 
           <div className="flex items-center gap-4">
             <span className="text-gray-400">{examInfo.totalQuestions} Questions</span>
-            <button className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-600 to-orange-500 text-white rounded-lg hover:from-red-700 hover:to-orange-600 transition-all">
-              <Download size={16} />
-              Export PDF
-            </button>
+           
           </div>
         </div>
 
         {/* Exam Info */}
-        <div className="bg-blue-600 rounded-xl p-6 mb-6">
-          <div className="grid grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-white text-sm font-medium mb-2">Exam Title</h3>
-              <p className="text-white text-lg font-semibold">{examInfo.title}</p>
-            </div>
-            <div>
-              <h3 className="text-white text-sm font-medium mb-2">Target Audience</h3>
-              <p className="text-white text-lg font-semibold">{examInfo.targetAudience}</p>
-            </div>
-          </div>
-        </div>
+   <div className="bg-gradient-to-r from-blue-900 to-blue-400 rounded-xl p-6 mb-6 flex items-center justify-between">
+  {/* Left side: Exam info */}
+  <div className="grid grid-cols-2 gap-8 items-center">
+    <div className="pr-6 border-r border-blue-700">
+      <h3 className="text-white text-sm font-medium mb-2">Exam Title</h3>
+      <p className="text-white text-lg font-semibold">{examInfo.title}</p>
+    </div>
+    <div className="pl-6">
+      <h3 className="text-white text-sm font-medium mb-2">Target Audience</h3>
+      <p className="text-white text-lg font-semibold">{examInfo.targetAudience}</p>
+    </div>
+  </div>
+
+  {/* Right side: Export button */}
+  <button className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-600 to-orange-500 text-white rounded-lg hover:from-red-700 hover:to-orange-600 transition-all">
+    <Download size={16} />
+    Export PDF
+  </button>
+</div>
+
 
         {/* Questions */}
         <div className="space-y-6">

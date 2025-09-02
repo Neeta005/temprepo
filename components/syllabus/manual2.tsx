@@ -109,12 +109,12 @@ export function Manual2() {
 
         <div className="bg-card border-2 border-border rounded-lg p-8 relative">
           <button className="absolute top-4 right-4 text-muted-foreground hover:text-card-foreground">
-            <X className="w-5 h-5" />
+            <X className="size-5" />
           </button>
 
           <div className="flex flex-col items-center text-center">
             <div className="relative mb-4">
-              <FileText className="w-16 h-16 text-muted-foreground" />
+              <FileText className="size-16 text-muted-foreground" />
               <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded font-medium">
                 PDF
               </div>
@@ -139,13 +139,13 @@ export function Manual2() {
         <h3 className="text-card-foreground text-lg font-semibold mb-4">Preview</h3>
         <div className="bg-muted rounded-lg p-8 flex flex-col items-center justify-center min-h-[400px]">
           <div className="flex space-x-1 mb-4">
-            <div className="w-3 h-3 bg-muted-foreground rounded-full animate-bounce"></div>
+            <div className="size-3 bg-muted-foreground rounded-full animate-bounce"></div>
             <div
-              className="w-3 h-3 bg-muted-foreground rounded-full animate-bounce"
+              className="size-3 bg-muted-foreground rounded-full animate-bounce"
               style={{ animationDelay: "0.1s" }}
             ></div>
             <div
-              className="w-3 h-3 bg-muted-foreground rounded-full animate-bounce"
+              className="size-3 bg-muted-foreground rounded-full animate-bounce"
               style={{ animationDelay: "0.2s" }}
             ></div>
           </div>
@@ -187,13 +187,13 @@ export function Manual2() {
                   onClick={addSection}
                   className="bg-orange-500 hover:bg-orange-600 text-white rounded-full p-2 w-8 h-8 flex items-center justify-center"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="size-4" />
                 </button>
                 <button
                   onClick={() => removeSection(section.id)}
                   className="bg-muted hover:bg-accent text-card-foreground rounded-full p-2 w-8 h-8 flex items-center justify-center"
                 >
-                  <Minus className="w-4 h-4" />
+                  <Minus className="size-4" />
                 </button>
               </div>
 
@@ -215,13 +215,13 @@ export function Manual2() {
                           onClick={() => addLesson(section.id)}
                           className="bg-orange-500 hover:bg-orange-600 text-white rounded-full p-2 w-8 h-8 flex items-center justify-center"
                         >
-                          <Plus className="w-4 h-4" />
+                          <Plus className="size-4" />
                         </button>
                         <button
                           onClick={() => removeLesson(section.id, lesson.id)}
                           className="bg-muted hover:bg-accent text-card-foreground rounded-full p-2 w-8 h-8 flex items-center justify-center"
                         >
-                          <Minus className="w-4 h-4" />
+                          <Minus className="size-4" />
                         </button>
                       </div>
                     </div>
@@ -241,9 +241,9 @@ export function Manual2() {
               <div className="flex items-center justify-between p-3">
                 <div className="flex items-center gap-2">
                   {section.isExpanded ? (
-                    <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                    <ChevronDown className="size-4 text-muted-foreground" />
                   ) : (
-                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                    <ChevronRight className="size-4 text-muted-foreground" />
                   )}
                   <span className="text-card-foreground font-medium">{section.title || "Untitled Section"}</span>
                 </div>

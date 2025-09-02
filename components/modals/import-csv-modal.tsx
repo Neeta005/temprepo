@@ -32,7 +32,6 @@ export const ImportCSVModal: React.FC<ImportCSVModalProps> = ({ isOpen, onClose,
     e.stopPropagation()
     setDragActive(false)
     const file = e.dataTransfer?.files?.[0]
-    console.log('Dropped file:', file) // Debug log
     if (file) {
       setSelectedFile(file)
       onFileSelect?.(file)
@@ -41,7 +40,6 @@ export const ImportCSVModal: React.FC<ImportCSVModalProps> = ({ isOpen, onClose,
 
   const handleChoose = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
-    console.log('Selected file:', file) // Debug log
     if (file) {
       setSelectedFile(file)
       onFileSelect?.(file)

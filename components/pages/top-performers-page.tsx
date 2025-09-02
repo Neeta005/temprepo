@@ -1,4 +1,5 @@
 "use client"
+
 import Link from "next/link"
 import { ChevronLeft } from "lucide-react"
 import { topPerformers } from "@/data/topperformers"
@@ -6,7 +7,7 @@ import { RankedPerformerCard } from "@/components/ui/ranked-performer-card"
 
 export function TopPerformersPage() {
   return (
-    <div className="bg-cardmx-auto sm:px-2 lg:px-2">
+    <div className=" mx-auto sm:px-2 lg:px-2">
       <div className="bg-card rounded-xl p-3 sm:p-4 border border-gray-700">
         {/* Header with Back Button */}
         <div className="flex items-center justify-between mb-6 sm:mb-8">
@@ -21,14 +22,14 @@ export function TopPerformersPage() {
 
         {/* Performers List */}
         <div className="space-y-3">
-          {topPerformers.map((performer) => (
+          {topPerformers.map((performer, index) => (
             <RankedPerformerCard
-              key={performer.id}
+              key={`${performer.id}-${index}`} // Unique key
               id={performer.id}
               name={performer.name}
               subject={performer.subject}
               rate={performer.rate}
-              avatar={"/images/avtar.jpg"}
+              avatar="/images/avtar.jpg"
               rank={performer.rank}
             />
           ))}

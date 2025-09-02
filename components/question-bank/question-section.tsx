@@ -42,28 +42,19 @@ export function QuestionSection({ topicName, onBack }: QuestionSectionProps) {
   }
 
   const handleDelete = (id: string) => {
-    console.log("[v0] Delete question:", id)
   }
 
   const handlePreview = () => {
-    console.log("[v0] Preview questions")
     try {
-      console.log("[v0] Attempting to navigate to /question-bank/preview")
       router.push("/question-bank/preview")
-      console.log("[v0] Router.push called successfully")
     } catch (error) {
-      console.error("[v0] Error navigating to preview:", error)
     }
   }
 
   const handleAddQuestion = () => {
-    console.log("[v0] Add new question")
     try {
-      console.log("[v0] Attempting to navigate to /question-bank/add-question")
       router.push("/question-bank/add-question")
-      console.log("[v0] Router.push called successfully")
     } catch (error) {
-      console.error("[v0] Error navigating to add question:", error)
     }
   }
 
@@ -124,7 +115,7 @@ export function QuestionSection({ topicName, onBack }: QuestionSectionProps) {
               <option value="">Filter By</option>
             </select>
             <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-              <svg className="w-4 h-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="size-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7M6 6l12 12" />
               </svg>
             </div>
@@ -141,7 +132,7 @@ export function QuestionSection({ topicName, onBack }: QuestionSectionProps) {
                       setSelectedTopics((prev) => prev.filter((_, i) => i !== index))
                     }}
                   >
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                     </svg>
                   </button>
@@ -180,7 +171,6 @@ export function QuestionSection({ topicName, onBack }: QuestionSectionProps) {
           description: "",
         }}
         onSave={(updatedTopic) => {
-          console.log("[v0] Topic updated:", updatedTopic)
           setIsEditTopicModalOpen(false)
         }}
       />

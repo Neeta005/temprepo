@@ -81,12 +81,12 @@ export function Upload() {
 
             <div className="bg-card border-2 border-green-500 rounded-lg p-8 relative">
               <button className="absolute top-4 right-4 text-muted-foreground hover:text-card-foreground">
-                <X className="w-5 h-5" />
+                <X className="size-5" />
               </button>
 
               <div className="flex flex-col items-center text-center">
                 <div className="relative mb-4">
-                  <FileText className="w-16 h-16 text-muted-foreground" />
+                  <FileText className="size-16 text-muted-foreground" />
                   <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded font-medium">
                     PDF
                   </div>
@@ -96,7 +96,7 @@ export function Upload() {
                 <p className="text-muted-foreground text-sm mb-4">40 MB | 2 sec left</p>
 
                 <div className="flex items-center gap-2 text-green-500">
-                  <Check className="w-4 h-4" />
+                  <Check className="size-4" />
                   <span className="text-sm font-medium">Successfully Uploaded</span>
                 </div>
               </div>
@@ -110,7 +110,7 @@ export function Upload() {
                 <div key={section.id} className="bg-card rounded-lg">
                   <div className="flex items-center justify-between p-3">
                     <div className="flex items-center gap-2">
-                      <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                      <ChevronDown className="size-4 text-muted-foreground" />
                       <span className="text-card-foreground font-medium">{section.title}</span>
                     </div>
                   </div>
@@ -127,7 +127,7 @@ export function Upload() {
               <div className="bg-card rounded-lg">
                 <div className="flex items-center justify-between p-3">
                   <div className="flex items-center gap-2">
-                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                    <ChevronRight className="size-4 text-muted-foreground" />
                     <span className="text-card-foreground font-medium">UI Design</span>
                   </div>
                 </div>

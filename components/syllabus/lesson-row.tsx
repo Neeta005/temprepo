@@ -28,11 +28,11 @@ export function LessonRow({ value, onValueChange, onAddLesson, onRemoveLesson, c
       </div>
       <div className="flex gap-2">
         <IconButton onClick={onAddLesson} size="md">
-          <Plus className="w-4 h-4" />
+          <Plus className="size-4" />
         </IconButton>
         {canRemove && (
           <IconButton onClick={onRemoveLesson} variant="secondary" size="md">
-            <Minus className="w-4 h-4" />
+            <Minus className="size-4" />
           </IconButton>
         )}
       </div>

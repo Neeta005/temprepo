@@ -23,7 +23,7 @@ export function SectionRow({ title, onTitleChange, onAddSection }: SectionRowPro
             className="flex-1 bg-muted border border-border text-foreground placeholder:text-muted-foreground h-10 px-4"
           />
           <IconButton onClick={onAddSection} size="md">
-            <Plus className="w-4 h-4" />
+            <Plus className="size-4" />
           </IconButton>
         </div>
       </FormField>

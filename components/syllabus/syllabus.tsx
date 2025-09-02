@@ -29,7 +29,6 @@ export function Syllabus() {
   }
 
   const handleDeleteSyllabus = (syllabusId: string) => {
-    console.log("Delete syllabus:", syllabusId)
   }
 
   return (

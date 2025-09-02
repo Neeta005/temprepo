@@ -29,7 +29,7 @@ function LevelBadge({ level }: { level: SubjectSection["level"] }) {
 function MethodPill({ method }: { method: SubjectSection["selection"] }) {
   return (
     <span className="inline-flex items-center gap-1.5 bg-slate-700/50 px-2 py-1.5 rounded-full text-slate-200 text-sm">
-      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
+      <span className="flex size-5 items-center justify-center rounded-full bg-white">
         <img src="/icons/Knob.png" alt="Method Icon" className="h-3 w-3 object-contain" />
       </span>
       {method === "manual" ? "Manual" : "Random"}
@@ -383,7 +383,7 @@ export default function DetailsManualSelection() {
             className="px-5 py-2 rounded-lg bg-gradient-to-r from-orange-primary to-red-primary text-white inline-flex items-center gap-2"
           >
             Next
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="size-4" />
           </button>
         </div>
       </div>

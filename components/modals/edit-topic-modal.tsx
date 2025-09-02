@@ -21,7 +21,6 @@ export function EditTopicModal({ isOpen, onClose, topic }: EditTopicModalProps) 
 
   const handleSave = () => {
     // Handle save logic here
-    console.log("Saving topic:", { topicName, description })
     onClose()
   }
 

@@ -36,7 +36,6 @@ export function ExamLogsTable({ searchTerm = "" }: ExamLogsTableProps) {
   const paginatedData = filteredData.slice(startIndex, startIndex + itemsPerPage)
 
   const handleViewLogs = (studentId: string) => {
-    console.log(`Viewing logs for student: ${studentId}`)
   }
 
   const getViolationColor = (violations: number) => {

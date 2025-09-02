@@ -66,9 +66,7 @@ export const initialSections: Section[] = [
   },
 ]
 
-// ----------------------
-// Main Component
-// ----------------------
+
 export function AddSyllabus() {
   const [activeTab, setActiveTab] = useState<"manual" | "upload">("manual")
   const [subject, setSubject] = useState("")

@@ -48,19 +48,15 @@ export function QuestionSection({ topicName, onBack }: QuestionSectionProps) {
   }
 
   const handleDelete = (id: string) => {
-    console.log("[v0] Delete question:", id)
   }
 
   const handlePreview = () => {
-    console.log("[v0] Preview questions")
   }
 
   const handleAddQuestion = () => {
-    console.log("[v0] Add new question")
   }
 
   const handleEditTopic = () => {
-    console.log("[v0] Edit topic")
   }
 
   const handleRemoveTopic = (index: number) => {
