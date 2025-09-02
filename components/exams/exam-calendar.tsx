@@ -1,6 +1,7 @@
 import { daysOfWeek, calendarDays, specialDates } from "@/data/calendar"
 import { ChevronLeft } from "@/components/icons/chevron-left"
 import { ChevronRight } from "@/components/icons/chevron-right"
+import { CalendarWeek } from "./calendar-week"
 
 export function ExamCalendar() {
   const getDateStyle = (day: string, weekIndex: number, dayIndex: number) => {
@@ -34,26 +35,7 @@ export function ExamCalendar() {
 
       <div className="flex-1 flex flex-col overflow-hidden">
         {calendarDays.map((week, weekIndex) => (
-          <div key={weekIndex} className="grid grid-cols-7 gap-1 sm:gap-2 flex-1 min-h-0">
-            {week.map((day, dayIndex) => {
-              const isSpecialDate = specialDates[day as keyof typeof specialDates]
-              const isGrayedOut = weekIndex === 4 && dayIndex > 2
-
-              return (
-                <div key={dayIndex} className="flex items-center justify-center w-full h-full">
-                  <button
-                    className={`flex items-center justify-center cursor-pointer transition-all duration-200 hover:opacity-80 active:scale-95 size-[18px] text-[10px] font-normal leading-none border-none ${
-                      isSpecialDate
-                        ? `rounded-full ${getDateStyle(day, weekIndex, dayIndex)}`
-                        : `rounded-sm ${getDateStyle(day, weekIndex, dayIndex)}`
-                    }`}
-                  >
-                    {day}
-                  </button>
-                </div>
-              )
-            })}
-          </div>
+          <CalendarWeek key={weekIndex} week={week} weekIndex={weekIndex} getDateStyle={getDateStyle} />
         ))}
       </div>
     </div>

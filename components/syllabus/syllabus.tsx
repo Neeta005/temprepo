@@ -11,6 +11,7 @@ import { MobileCard } from "@/components/ui/mobile-card"
 import { TableRows } from "./table-rows"
 import { useState } from "react"
 import { ViewSyllabusModal } from "./view-syllabus-modal"
+import { Text } from "@/components/atoms/text" // new import
 
 export function Syllabus() {
   const [currentPage, setCurrentPage] = useState(1)
@@ -29,6 +30,7 @@ export function Syllabus() {
   }
 
   const handleDeleteSyllabus = (syllabusId: string) => {
+    // existing code here
   }
 
   return (
@@ -36,7 +38,9 @@ export function Syllabus() {
       <div className="bg-card rounded-lg sm:p-6 md:p-8 2xl:p-10">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <h1 className="text-xl sm:text-2xl font-semibold text-white">Syllabus</h1>
+          <Text as="h1" className="text-xl sm:text-2xl font-semibold text-white">
+            Syllabus
+          </Text>
           <Link href="/syllabus/add">
             <Button
               className={`${gradientButtonStyle} text-white px-4 py-2 flex items-center gap-2 w-full sm:w-auto justify-center rounded-md shadow-md`}
@@ -64,29 +68,34 @@ export function Syllabus() {
               <SelectValue placeholder="Filter by" />
             </SelectTrigger>
             <SelectContent className="bg-gray-700 border border-gray-600 text-white">
-              <SelectItem value="latest" className="hover:bg-gray-600">Latest</SelectItem>
-              <SelectItem value="older" className="hover:bg-gray-600">Older</SelectItem>
-              <SelectItem value="higher-degree" className="hover:bg-gray-600">Higher Degree</SelectItem>
+              <SelectItem value="latest" className="hover:bg-gray-600">
+                Latest
+              </SelectItem>
+              <SelectItem value="older" className="hover:bg-gray-600">
+                Older
+              </SelectItem>
+              <SelectItem value="higher-degree" className="hover:bg-gray-600">
+                Higher Degree
+              </SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         {/* Table */}
-      <div className="hidden md:block overflow-x-auto">
-  <div className="grid grid-cols-[2fr_1fr_2fr_1fr] gap-x-32 px-6 py-2 bg-black text-white font-medium rounded-t-lg">
-    <div>Subject</div>
-    <div>Category</div>
-    <div className="whitespace-nowrap">Target Audience</div>
-    <div>Actions</div>
-  </div>
+        <div className="hidden md:block overflow-x-auto">
+          <div className="grid grid-cols-[2fr_1fr_2fr_1fr] gap-x-32 px-6 py-2 bg-black text-white font-medium rounded-t-lg">
+            <div>Subject</div>
+            <div>Category</div>
+            <div className="whitespace-nowrap">Target Audience</div>
+            <div>Actions</div>
+          </div>
 
-  <TableRows
-    onViewSyllabus={handleViewSyllabus}
-    onEditSyllabus={handleEditSyllabus}
-    onDisableSyllabus={handleDeleteSyllabus}
-  />
-</div>
-
+          <TableRows
+            onViewSyllabus={handleViewSyllabus}
+            onEditSyllabus={handleEditSyllabus}
+            onDisableSyllabus={handleDeleteSyllabus}
+          />
+        </div>
 
         {/* Mobile View */}
         <div className="block md:hidden space-y-4">

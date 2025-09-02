@@ -6,11 +6,25 @@ import { Search, Calendar, ChevronDown } from "lucide-react"
 import { statsData, dateRangeOptions, type DateRangeOption } from "@/data/exam-logs-data"
 import { StatCard } from "./stat-card"
 import { Text } from "@/components/atoms/text"
+import { mockStudentData } from "@/data/exam-logs" // import data and pass to table
 
 export function ExamLogsDashboard() {
   const [searchTerm, setSearchTerm] = useState<string>("")
   const [isDateDropdownOpen, setIsDateDropdownOpen] = useState<boolean>(false)
   const [selectedDateRange, setSelectedDateRange] = useState<DateRangeOption>("Today")
+
+  const examOptions: string[] = [
+    "Mid-Term: Network Security",
+    "Final-Term: Data Structures",
+    "Quiz: Operating System",
+    "Assignment: Cloud Computing",
+    "Mid-Term: DataBase Management",
+  ]
+
+  const handleDateRangeClick = (option: DateRangeOption) => {
+    setSelectedDateRange(option)
+    setIsDateDropdownOpen(false)
+  }
 
   return (
     <div className="space-y-6">
@@ -30,11 +44,9 @@ export function ExamLogsDashboard() {
           <div className="flex items-center gap-4">
             <div className="relative">
               <select className="appearance-none bg-secondary border border-border rounded-lg px-4 py-2 pr-10 text-white focus:outline-none focus:border-ring">
-                <option>Mid-Term: Network Security</option>
-                <option>Final-Term: Data Structures</option>
-                <option>Quiz: Operating System</option>
-                <option>Assignment: Cloud Computing</option>
-                <option>Mid-Term: DataBase Management</option>
+                {examOptions.map((opt) => (
+                  <option key={opt}>{opt}</option>
+                ))}
               </select>
               <ChevronDown
                 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground pointer-events-none"
@@ -76,10 +88,7 @@ export function ExamLogsDashboard() {
                     className={`block w-full text-left px-4 py-1.5 text-sm text-white hover:bg-muted transition-colors ${
                       index === 0 ? "rounded-t-lg" : index === dateRangeOptions.length - 1 ? "rounded-b-lg" : ""
                     }`}
-                    onClick={() => {
-                      setSelectedDateRange(option)
-                      setIsDateDropdownOpen(false)
-                    }}
+                    onClick={() => handleDateRangeClick(option)}
                   >
                     {option}
                   </button>
@@ -89,7 +98,7 @@ export function ExamLogsDashboard() {
           </div>
         </div>
 
-        <ExamLogsTable searchTerm={searchTerm} />
+        <ExamLogsTable searchTerm={searchTerm} data={mockStudentData} />
       </div>
     </div>
   )

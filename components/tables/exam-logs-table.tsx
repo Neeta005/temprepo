@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from "react"
 import { Clock, Eye } from "lucide-react"
-import { mockStudentData } from "@/data/exam-logs"
 import type { StudentExamLog } from "@/types"
 
 // ✅ Reuse shared components
@@ -18,24 +17,24 @@ import {
 
 interface ExamLogsTableProps {
   searchTerm?: string
+  data: StudentExamLog[]
 }
 
-export function ExamLogsTable({ searchTerm = "" }: ExamLogsTableProps) {
+export function ExamLogsTable({ searchTerm = "", data }: ExamLogsTableProps) {
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 5
 
   const filteredData = useMemo(() => {
-    if (!searchTerm) return mockStudentData
-    return mockStudentData.filter((student) =>
-      student.name.toLowerCase().includes(searchTerm.toLowerCase())
-    )
-  }, [searchTerm])
+    if (!searchTerm) return data
+    return data.filter((student) => student.name.toLowerCase().includes(searchTerm.toLowerCase()))
+  }, [searchTerm, data])
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage)
   const startIndex = (currentPage - 1) * itemsPerPage
   const paginatedData = filteredData.slice(startIndex, startIndex + itemsPerPage)
 
   const handleViewLogs = (studentId: string) => {
+    // Implementation for viewing logs
   }
 
   const getViolationColor = (violations: number) => {
@@ -89,12 +88,10 @@ export function ExamLogsTable({ searchTerm = "" }: ExamLogsTableProps) {
                 <td className="py-2 px-4">
                   <span
                     className={`inline-flex items-center justify-center size-9 h-5 rounded-full text-[11px] font-medium ${getViolationColor(
-                      student.violations
+                      student.violations,
                     )}`}
                   >
-                    {student.violations < 10
-                      ? `0${student.violations}`
-                      : student.violations}
+                    {student.violations < 10 ? `0${student.violations}` : student.violations}
                   </span>
                 </td>
                 <td className="py-2 px-4">
@@ -161,9 +158,7 @@ export function ExamLogsTable({ searchTerm = "" }: ExamLogsTableProps) {
       </Pagination>
 
       {filteredData.length === 0 && searchTerm && (
-        <div className="text-center py-8 text-slate-400">
-          No students found matching "{searchTerm}"
-        </div>
+        <div className="text-center py-8 text-slate-400">No students found matching "{searchTerm}"</div>
       )}
     </div>
   )

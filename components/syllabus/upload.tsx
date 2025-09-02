@@ -8,8 +8,10 @@ import { FormField } from "@/components/ui/form-field"
 import { SearchInput } from "@/components/ui/search-input"
 import { TabButton } from "@/components/ui/tab-button"
 import { GradientButton } from "@/components/ui/gradient-button"
-import { ChevronDown, ChevronRight, X, FileText, Check } from "lucide-react"
+import { ChevronRight, X, FileText, Check } from "lucide-react"
 import { type Manual2Data, targetAudienceOptions, initialManual2Data } from "@/data/manual2"
+import { Text } from "@/components/atoms/text"
+import { SectionsPreview } from "./sections-preview"
 
 export function Upload() {
   const [activeTab, setActiveTab] = useState<"manual" | "upload">("upload")
@@ -27,7 +29,9 @@ export function Upload() {
     <div className="min-h-screen">
       <div className="bg-card rounded-lg p-6 max-w-none">
         <div className="mb-6">
-          <h1 className="text-xl sm:text-2xl font-semibold text-card-foreground mb-6">Add Syllabus</h1>
+          <Text as="h1" className="text-xl sm:text-2xl font-semibold text-card-foreground mb-6">
+            Add Syllabus
+          </Text>
 
           <div className="flex gap-0 mb-6">
             <TabButton active={false} onClick={() => setActiveTab("manual")} position="left">
@@ -77,7 +81,9 @@ export function Upload() {
 
         <div className="flex flex-col lg:flex-row">
           <div className="flex-1 pr-0 lg:pr-8 border-r-0 lg:border-r border-border">
-            <h3 className="text-card-foreground text-lg font-semibold mb-4">Uploaded Files</h3>
+            <Text as="h3" className="text-card-foreground text-lg font-semibold mb-4">
+              Uploaded Files
+            </Text>
 
             <div className="bg-card border-2 border-green-500 rounded-lg p-8 relative">
               <button className="absolute top-4 right-4 text-muted-foreground hover:text-card-foreground">
@@ -92,8 +98,12 @@ export function Upload() {
                   </div>
                 </div>
 
-                <h4 className="text-card-foreground font-medium mb-1">UX Design</h4>
-                <p className="text-muted-foreground text-sm mb-4">40 MB | 2 sec left</p>
+                <Text as="h4" className="text-card-foreground font-medium mb-1">
+                  UX Design
+                </Text>
+                <Text as="p" className="text-muted-foreground text-sm mb-4">
+                  40 MB | 2 sec left
+                </Text>
 
                 <div className="flex items-center gap-2 text-green-500">
                   <Check className="size-4" />
@@ -104,26 +114,11 @@ export function Upload() {
           </div>
 
           <div className="flex-1 pl-0 lg:pl-8 mt-8 lg:mt-0">
-            <h3 className="text-card-foreground text-lg font-semibold mb-4">Preview</h3>
+            <Text as="h3" className="text-card-foreground text-lg font-semibold mb-4">
+              Preview
+            </Text>
             <div className="bg-muted rounded-lg p-4 space-y-3">
-              {data.sections.map((section) => (
-                <div key={section.id} className="bg-card rounded-lg">
-                  <div className="flex items-center justify-between p-3">
-                    <div className="flex items-center gap-2">
-                      <ChevronDown className="size-4 text-muted-foreground" />
-                      <span className="text-card-foreground font-medium">{section.title}</span>
-                    </div>
-                  </div>
-                  <div className="px-3 pb-3 space-y-1">
-                    {section.lessons.map((lesson) => (
-                      <div key={lesson.id} className="text-muted-foreground text-sm pl-6">
-                        {lesson.title}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-
+              <SectionsPreview sections={data.sections as any} />
               <div className="bg-card rounded-lg">
                 <div className="flex items-center justify-between p-3">
                   <div className="flex items-center gap-2">
