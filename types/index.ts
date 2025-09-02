@@ -106,6 +106,7 @@ export interface MenuItem {
   icon: string
   href: string
   isActive?: boolean
+  activeMatch?: string[] // e.g. ["/", "/dashboard"] or ["/question-bank", "/edit-question"]
 }
 
 export interface QuestionPaper {
